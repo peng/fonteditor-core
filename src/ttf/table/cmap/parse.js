@@ -238,6 +238,7 @@ export default function parse(reader, ttf) {
     for (let i = 0, l = numberSubtables; i < l; i++) {
         const subTable = {};
         subTable.platformID = reader.readUint16(offset);
+        subTable.platformIDPos = offset;
         subTable.encodingID = reader.readUint16(offset + 2);
         subTable.offset = reader.readUint32(offset + 4);
 
@@ -248,6 +249,6 @@ export default function parse(reader, ttf) {
     }
 
     const cmap = readWindowsAllCodes(subTables, ttf);
-
+    console.log(tcmap, 'tcmap===');
     return cmap;
 }
